@@ -1,0 +1,44 @@
+{
+  "totals": {
+    "changed_files": 4,
+    "errors": 0
+  },
+  "file_diffs": [
+    {
+      "file": "app/Orders/InvoicePdfExporter.php",
+      "diff": "--- Original\n+++ New\n@@ -22,4 +22,4 @@\n-    public const FORMAT_PDF = 'pdf';\n+    public const string FORMAT_PDF = 'pdf';",
+      "applied_rectors": [
+        "Rector\\Php83\\Rector\\ClassConst\\AddTypeToConstRector"
+      ]
+    },
+    {
+      "file": "app/Payments/WebhookSignatureVerifier.php",
+      "diff": "--- Original\n+++ New\n@@ -18,7 +18,7 @@\n-    public function isValid($payload, $sig)\n+    public function isValid(string $payload, string $sig): bool\n     {\n-        return hash_equals($this->expected($payload), (string) $sig);\n+        return hash_equals($this->expected($payload), $sig);\n     }",
+      "applied_rectors": [
+        "Rector\\TypeDeclaration\\Rector\\ClassMethod\\AddParamTypeDeclarationRector",
+        "Rector\\TypeDeclaration\\Rector\\ClassMethod\\AddReturnTypeDeclarationRector"
+      ]
+    },
+    {
+      "file": "app/Reports/MonthlyChurnCalculator.php",
+      "diff": "--- Original\n+++ New\n@@ -41,6 +41,4 @@\n-        $unused = $this->loadCache();\n-        return round($churned / max(1, $active), 4);\n+        return round($churned / max(1, $active), 4);",
+      "applied_rectors": [
+        "Rector\\DeadCode\\Rector\\Assign\\RemoveUnusedVariableAssignRector"
+      ]
+    },
+    {
+      "file": "app/Http/Middleware/RequestIdMiddleware.php",
+      "diff": "--- Original\n+++ New\n@@ -11,4 +11,4 @@\n-        $id = isset($headers['x-request-id']) ? $headers['x-request-id'] : Uuid::v4();\n+        $id = $headers['x-request-id'] ?? Uuid::v4();",
+      "applied_rectors": [
+        "Rector\\CodeQuality\\Rector\\Ternary\\TernaryToNullCoalescingRector"
+      ]
+    }
+  ],
+  "changed_files": [
+    "app/Orders/InvoicePdfExporter.php",
+    "app/Payments/WebhookSignatureVerifier.php",
+    "app/Reports/MonthlyChurnCalculator.php",
+    "app/Http/Middleware/RequestIdMiddleware.php"
+  ],
+  "errors": []
+}

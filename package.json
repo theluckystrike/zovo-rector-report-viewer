@@ -1,0 +1,326 @@
+{
+  "name": "zovo-rector-report-viewer",
+  "displayName": "Rector Report Viewer",
+  "description": "Inspect PHP Rector JSON refactoring dry-run reports offline. Rank applied Rector rules, diff churn, PHP upgrade hotspots, and processing errors locally.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/zovo-rector-report-viewer"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/zovo-rector-report-viewer/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/zovo-rector-report-viewer#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "rector",
+    "php",
+    "refactoring",
+    "upgrade",
+    "static-analysis",
+    "laravel",
+    "symfony",
+    "diff",
+    "json",
+    "report",
+    "offline",
+    "viewer"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onCustomEditor:zovo-rector.viewer",
+    "onCommand:zovoRector.openWith",
+    "onCommand:zovoRector.openSample",
+    "onCommand:zovoRector.openWalkthrough",
+    "onCommand:zovoRector.auditRector",
+    "onCommand:zovoRector.diffRector",
+    "onCommand:zovoRector.exportRectorInventory",
+    "onCommand:zovoRector.zovoPro.auditRector",
+    "onCommand:zovoRector.zovoPro.diffRector",
+    "onCommand:zovoRector.zovoPro.exportRectorInventory",
+    "onCommand:zovoRector.zovoTitle.auditRector",
+    "onCommand:zovoRector.zovoTitle.diffRector",
+    "onCommand:zovoRector.zovoTitle.exportRectorInventory",
+    "onCommand:zovoRector.enterLicense",
+    "onCommand:zovoRector.licenseStatus",
+    "onCommand:zovoRector.removeLicense",
+    "onCommand:zovoRector.openRate",
+    "onCommand:zovoRector.openTools",
+    "onCommand:zovoRector.openPro",
+    "onUri"
+  ],
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-rector.viewer",
+        "displayName": "Rector Report Viewer",
+        "priority": "default",
+        "selector": [
+          {
+            "filenamePattern": "*.rector.json"
+          },
+          {
+            "filenamePattern": "rector.json"
+          },
+          {
+            "filenamePattern": "rector-report.json"
+          }
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoRector.openWith",
+        "title": "Open in Rector Report Viewer",
+        "category": "Rector Report Viewer"
+      },
+      {
+        "command": "zovoRector.openSample",
+        "title": "Open Sample Rector Report",
+        "category": "Rector Report Viewer"
+      },
+      {
+        "command": "zovoRector.openWalkthrough",
+        "title": "Open Getting Started",
+        "category": "Rector Report Viewer"
+      },
+      {
+        "command": "zovoRector.auditRector",
+        "title": "Audit Rector refactoring report (Pro, 1 free try)",
+        "category": "Rector Report Viewer"
+      },
+      {
+        "command": "zovoRector.diffRector",
+        "title": "Compare two Rector reports (Pro, 1 free try)",
+        "category": "Rector Report Viewer"
+      },
+      {
+        "command": "zovoRector.exportRectorInventory",
+        "title": "Export Rector change inventory (Pro, 1 free try)",
+        "category": "Rector Report Viewer"
+      },
+      {
+        "command": "zovoRector.zovoPro.auditRector",
+        "title": "Audit Rector refactoring report (Pro)",
+        "category": "Rector Report Viewer"
+      },
+      {
+        "command": "zovoRector.zovoPro.diffRector",
+        "title": "Compare two Rector reports (Pro)",
+        "category": "Rector Report Viewer"
+      },
+      {
+        "command": "zovoRector.zovoPro.exportRectorInventory",
+        "title": "Export Rector change inventory (Pro)",
+        "category": "Rector Report Viewer"
+      },
+      {
+        "command": "zovoRector.zovoTitle.auditRector",
+        "title": "Audit Rector refactoring report (Pro)",
+        "category": "Rector Report Viewer",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "zovoRector.zovoTitle.diffRector",
+        "title": "Compare two Rector reports (Pro)",
+        "category": "Rector Report Viewer",
+        "icon": "$(diff)"
+      },
+      {
+        "command": "zovoRector.zovoTitle.exportRectorInventory",
+        "title": "Export Rector change inventory (Pro)",
+        "category": "Rector Report Viewer",
+        "icon": "$(export)"
+      },
+      {
+        "command": "zovoRector.enterLicense",
+        "title": "Enter Zovo Pro License Key",
+        "category": "Rector Report Viewer"
+      },
+      {
+        "command": "zovoRector.licenseStatus",
+        "title": "Zovo Pro License Status",
+        "category": "Rector Report Viewer"
+      },
+      {
+        "command": "zovoRector.removeLicense",
+        "title": "Remove Zovo Pro License Key",
+        "category": "Rector Report Viewer"
+      },
+      {
+        "command": "zovoRector.openRate",
+        "title": "Rate Rector Report Viewer",
+        "category": "Rector Report Viewer"
+      },
+      {
+        "command": "zovoRector.openTools",
+        "title": "More Free Zovo Tools",
+        "category": "Rector Report Viewer"
+      },
+      {
+        "command": "zovoRector.openPro",
+        "title": "Zovo Pro",
+        "category": "Rector Report Viewer"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "zovoRector.openWith",
+          "when": "resourceFilename =~ /\\.json$/i && !explorerResourceIsFolder",
+          "group": "navigation@1"
+        },
+        {
+          "command": "zovoRector.zovoPro.auditRector",
+          "when": "(resourceFilename =~ /\\.json$/i || explorerResourceIsFolder) && config.zovoRector.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoRector.zovoPro.diffRector",
+          "when": "resourceFilename =~ /\\.json$/i && !explorerResourceIsFolder && config.zovoRector.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoRector.zovoPro.exportRectorInventory",
+          "when": "resourceFilename =~ /\\.json$/i && !explorerResourceIsFolder && config.zovoRector.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "zovoRector.zovoTitle.auditRector",
+          "when": "activeCustomEditorId == zovo-rector.viewer && config.zovoRector.showProTools",
+          "group": "navigation@1"
+        },
+        {
+          "command": "zovoRector.zovoTitle.diffRector",
+          "when": "activeCustomEditorId == zovo-rector.viewer && config.zovoRector.showProTools",
+          "group": "navigation@2"
+        },
+        {
+          "command": "zovoRector.zovoTitle.exportRectorInventory",
+          "when": "activeCustomEditorId == zovo-rector.viewer && config.zovoRector.showProTools",
+          "group": "navigation@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoRector.auditRector",
+          "when": "config.zovoRector.showProTools"
+        },
+        {
+          "command": "zovoRector.diffRector",
+          "when": "config.zovoRector.showProTools"
+        },
+        {
+          "command": "zovoRector.exportRectorInventory",
+          "when": "config.zovoRector.showProTools"
+        },
+        {
+          "command": "zovoRector.zovoPro.auditRector",
+          "when": "false"
+        },
+        {
+          "command": "zovoRector.zovoPro.diffRector",
+          "when": "false"
+        },
+        {
+          "command": "zovoRector.zovoPro.exportRectorInventory",
+          "when": "false"
+        },
+        {
+          "command": "zovoRector.zovoTitle.auditRector",
+          "when": "false"
+        },
+        {
+          "command": "zovoRector.zovoTitle.diffRector",
+          "when": "false"
+        },
+        {
+          "command": "zovoRector.zovoTitle.exportRectorInventory",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Rector Report Viewer",
+      "properties": {
+        "zovoRector.maxFileMB": {
+          "type": "number",
+          "default": 32,
+          "minimum": 1,
+          "maximum": 256,
+          "description": "Rector JSON reports up to this size open in Rector Report Viewer."
+        },
+        "zovoRector.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Changed file rows shown on one page."
+        },
+        "zovoRector.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (refactoring audit, report diff and change inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoRector.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 Rector reports open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoRector.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.rector.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoRector.start",
+        "title": "Get started with Rector Report Viewer",
+        "description": "Inspect PHP Rector JSON refactoring reports offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a Rector JSON report",
+            "description": "Click any rector.json, rector-report.json, or *.rector.json file in the Explorer, or run Open in Rector Report Viewer.\n[Open the sample Rector report](command:zovoRector.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A Rector JSON report open in the viewer showing applied rules, diff churn, PHP upgrade hotspots, and findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoRector.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}

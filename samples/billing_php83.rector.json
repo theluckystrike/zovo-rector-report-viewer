@@ -1,0 +1,62 @@
+{
+  "totals": {
+    "changed_files": 5,
+    "errors": 1
+  },
+  "file_diffs": [
+    {
+      "file": "app/Billing/SubscriptionCheckoutController.php",
+      "diff": "--- Original\n+++ New\n@@ -14,18 +14,15 @@\n final class SubscriptionCheckoutController\n {\n-    private $gateway;\n-    private $ledger;\n-\n-    public function __construct(PaymentGateway $gateway, LedgerService $ledger)\n-    {\n-        $this->gateway = $gateway;\n-        $this->ledger = $ledger;\n-    }\n+    public function __construct(\n+        private readonly PaymentGateway $gateway,\n+        private readonly LedgerService $ledger,\n+    ) {}\n \n-    public function charge($customerId, $amountCents)\n+    public function charge(string $customerId, int $amountCents): ChargeResult\n     {\n-        if (strpos($customerId, 'cus_') === 0) {\n+        if (str_starts_with($customerId, 'cus_')) {\n             return $this->gateway->capture($customerId, $amountCents);\n         }\n         return ChargeResult::rejected($customerId);\n     }\n }",
+      "applied_rectors": [
+        "Rector\\Php80\\Rector\\Class_\\ClassPropertyAssignToConstructorPromotionRector",
+        "Rector\\Php81\\Rector\\Property\\ReadOnlyPropertyRector",
+        "Rector\\Php80\\Rector\\Identical\\StrStartsWithRector",
+        "Rector\\TypeDeclaration\\Rector\\ClassMethod\\AddReturnTypeDeclarationRector"
+      ]
+    },
+    {
+      "file": "app/Orders/InvoicePdfExporter.php",
+      "diff": "--- Original\n+++ New\n@@ -22,9 +22,9 @@\n-    public const FORMAT_PDF = 'pdf';\n-    public const FORMAT_CSV = 'csv';\n+    public const string FORMAT_PDF = 'pdf';\n+    public const string FORMAT_CSV = 'csv';\n \n-    public function export($invoiceId, $format = self::FORMAT_PDF)\n+    public function export(int $invoiceId, string $format = self::FORMAT_PDF): string\n     {\n         return $this->renderer->render($invoiceId, $format);\n     }",
+      "applied_rectors": [
+        "Rector\\Php83\\Rector\\ClassConst\\AddTypeToConstRector",
+        "Rector\\TypeDeclaration\\Rector\\ClassMethod\\AddParamTypeDeclarationRector",
+        "Rector\\TypeDeclaration\\Rector\\ClassMethod\\AddReturnTypeDeclarationRector"
+      ]
+    },
+    {
+      "file": "app/Auth/ApiTokenGuard.php",
+      "diff": "--- Original\n+++ New\n@@ -9,7 +9,7 @@\n-    public function verify($header)\n+    public function verify(?string $header): bool\n     {\n-        return $header !== null && strpos($header, 'Bearer ') !== false;\n+        return $header !== null && str_contains($header, 'Bearer ');\n     }",
+      "applied_rectors": [
+        "Rector\\Php80\\Rector\\NotIdentical\\StrContainsRector",
+        "Rector\\TypeDeclaration\\Rector\\ClassMethod\\AddReturnTypeDeclarationRector"
+      ]
+    },
+    {
+      "file": "app/Reports/MonthlyChurnCalculator.php",
+      "diff": "--- Original\n+++ New\n@@ -41,6 +41,4 @@\n-        $unused = $this->loadCache();\n-        return round($churned / max(1, $active), 4);\n+        return round($churned / max(1, $active), 4);",
+      "applied_rectors": [
+        "Rector\\DeadCode\\Rector\\Assign\\RemoveUnusedVariableAssignRector"
+      ]
+    },
+    {
+      "file": "app/Http/Middleware/RequestIdMiddleware.php",
+      "diff": "--- Original\n+++ New\n@@ -11,4 +11,4 @@\n-        $id = isset($headers['x-request-id']) ? $headers['x-request-id'] : Uuid::v4();\n+        $id = $headers['x-request-id'] ?? Uuid::v4();",
+      "applied_rectors": [
+        "Rector\\CodeQuality\\Rector\\Ternary\\TernaryToNullCoalescingRector"
+      ]
+    }
+  ],
+  "changed_files": [
+    "app/Billing/SubscriptionCheckoutController.php",
+    "app/Orders/InvoicePdfExporter.php",
+    "app/Auth/ApiTokenGuard.php",
+    "app/Reports/MonthlyChurnCalculator.php",
+    "app/Http/Middleware/RequestIdMiddleware.php"
+  ],
+  "errors": [
+    {
+      "message": "Could not process app/Legacy/VatRateCalculator.php due to PHP parse error on line 88",
+      "file": "app/Legacy/VatRateCalculator.php"
+    }
+  ]
+}
